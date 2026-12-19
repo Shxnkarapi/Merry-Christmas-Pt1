@@ -1,0 +1,128 @@
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puzzle No. 1</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #C8A2C8;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      color: #222222;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid #333333;
+      border-radius: 12px;
+      padding: 25px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    #puzzle {
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0 0 18px;
+    }
+
+    .clue {
+      color: #8F8F8F;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #333333;
+      border-radius: 8px;
+      font-family: sans-serif;
+      font-size: 16px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #333333;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #qr {
+      display: none;
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div id="puzzle-box">
+      <p id="puzzle">Merry Chr[i]stmas Sky, kung nababasa mo to, ibig sabi[h]in natranslate mo yung link s[a] dulo ng message na binigay ko sayo, ito ang pinakauna[n]g puzzle sa loob ng link na ito, marami pan[g] puzzles na kailan[g]an mong isolve. Good Luck kakailanganin mo y[a]n. Para sa unang puzzle kai[l]angan mo [i]-enter ang password para mapu[n]ta sa pan[g]alawa.</p>
+      <input type="text" id="answer" placeholder="Enter Password: " autocomplete="off">
+      <button id="submit">Confirm</button>
+    </div>
+
+    <img id="qr" src="Final_part.png" alt="Placeholder">
+  </div>
+
+  <script>
+    const p = document.getElementById("puzzle");
+    p.innerHTML = p.textContent.replace(/\[(.*?)\]/g, '<span class="clue">$1</span>');
+
+    const passGuess = document.getElementById("answer");
+    const confGuess = document.getElementById("submit");
+    const puzzleBox = document.getElementById("puzzle-box");
+    const qrImg = document.getElementById("qr");
+
+    function checkPassword() {
+      const cleanGuess = passGuess.value.replaceAll(" ", "").toLowerCase();
+      if (cleanGuess === "ihanggaling") {
+        puzzleBox.style.display = "none";
+        qrImg.style.display = "block";
+      } else {
+        alert("Try Again?");
+      }
+    }
+
+    confGuess.addEventListener("click", checkPassword);
+
+    passGuess.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        checkPassword();
+      }
+    });
+  </script>
+
+</body>
+
+</html>
